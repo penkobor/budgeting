@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Skin app palette: warm paper, ink, coral and sage. Totally separate from the
+   budget app's index.css, which this app never imports. */
+:root {
+  --paper: 250 245 239;
+  --card: 255 252 248;
+  --ink: 43 29 26;
+  --ink-soft: 112 92 86;
+  --ink-faint: 163 145 138;
+  --line: 236 225 215;
+  --peach: 252 226 212;
+  --coral: 226 98 70;
+  --coral-ink: 255 250 246;
+  --sage: 74 128 94;
+  --sage-soft: 222 236 224;
+  --amber: 196 128 36;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: 28 22 22;
+    --card: 40 32 31;
+    --ink: 242 232 225;
+    --ink-soft: 192 174 166;
+    --ink-faint: 134 118 111;
+    --line: 62 51 48;
+    --peach: 74 46 39;
+    --coral: 240 128 100;
+    --coral-ink: 33 20 17;
+    --sage: 140 194 157;
+    --sage-soft: 38 56 45;
+    --amber: 226 172 92;
+    color-scheme: dark;
+  }
+}
+
+html, body, #root { min-height: 100%; }
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .sk-card {
+    @apply bg-card rounded-blob shadow-puff;
+  }
+  .sk-title {
+    @apply font-display text-[13px] font-medium uppercase tracking-[0.14em] text-ink-faint;
+  }
+  .sk-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-sm font-medium text-ink-soft transition active:scale-95;
+  }
+  .sk-chip-on {
+    @apply border-coral bg-coral text-coral-ink;
+  }
+  .sk-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper transition active:scale-[0.97] disabled:opacity-50;
+  }
+  .sk-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-medium text-ink-soft transition active:scale-[0.97] disabled:opacity-50;
+  }
+  .sk-input {
+    @apply w-full rounded-2xl border border-line bg-paper px-4 py-3 text-base text-ink outline-none placeholder:text-ink-faint focus:border-coral;
+  }
+}
+
+/* Bottom sheet (Radix Dialog): slide up, fade the backdrop. */
+@keyframes sk-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes sk-sheet-out { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@keyframes sk-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sk-fade-out { from { opacity: 1; } to { opacity: 0; } }
+.sk-sheet[data-state='open'] { animation: sk-sheet-in 320ms cubic-bezier(0.32, 0.72, 0, 1); }
+.sk-sheet[data-state='closed'] { animation: sk-sheet-out 220ms cubic-bezier(0.32, 0.72, 0, 1); }
+.sk-overlay[data-state='open'] { animation: sk-fade-in 220ms ease-out; }
+.sk-overlay[data-state='closed'] { animation: sk-fade-out 220ms ease-in; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

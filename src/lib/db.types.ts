@@ -479,6 +479,269 @@ export type Database = {
           },
         ]
       }
+      skin_checks: {
+        Row: {
+          checked_on: string
+          created_at: string
+          deep_nodules: boolean
+          id: string
+          inflamed_count: number
+          new_scars: boolean
+          note: string | null
+          user_id: string
+          zones: string[]
+        }
+        Insert: {
+          checked_on?: string
+          created_at?: string
+          deep_nodules?: boolean
+          id?: string
+          inflamed_count: number
+          new_scars?: boolean
+          note?: string | null
+          user_id?: string
+          zones?: string[]
+        }
+        Update: {
+          checked_on?: string
+          created_at?: string
+          deep_nodules?: boolean
+          id?: string
+          inflamed_count?: number
+          new_scars?: boolean
+          note?: string | null
+          user_id?: string
+          zones?: string[]
+        }
+        Relationships: []
+      }
+      skin_day_logs: {
+        Row: {
+          applied_treatment_ids: string[]
+          day: string
+          evening_done: boolean
+          id: string
+          irritation: string[]
+          morning_done: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          applied_treatment_ids?: string[]
+          day: string
+          evening_done?: boolean
+          id?: string
+          irritation?: string[]
+          morning_done?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          applied_treatment_ids?: string[]
+          day?: string
+          evening_done?: boolean
+          id?: string
+          irritation?: string[]
+          morning_done?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      skin_notes: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          is_change: boolean
+          noted_on: string
+          user_id: string
+          zone: string | null
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          is_change?: boolean
+          noted_on?: string
+          user_id?: string
+          zone?: string | null
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          is_change?: boolean
+          noted_on?: string
+          user_id?: string
+          zone?: string | null
+        }
+        Relationships: []
+      }
+      skin_routine_steps: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          slot: string
+          sort_order: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          slot: string
+          sort_order?: number
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          slot?: string
+          sort_order?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      skin_settings: {
+        Row: {
+          check_every_days: number
+          updated_at: string
+          user_id: string
+          zones: Json | null
+        }
+        Insert: {
+          check_every_days?: number
+          updated_at?: string
+          user_id?: string
+          zones?: Json | null
+        }
+        Update: {
+          check_every_days?: number
+          updated_at?: string
+          user_id?: string
+          zones?: Json | null
+        }
+        Relationships: []
+      }
+      skin_tracker_events: {
+        Row: {
+          created_at: string
+          done_on: string
+          id: string
+          items: string[]
+          note: string | null
+          tracker_id: string
+          updated_at: string
+          user_id: string
+          value: number | null
+        }
+        Insert: {
+          created_at?: string
+          done_on?: string
+          id?: string
+          items?: string[]
+          note?: string | null
+          tracker_id: string
+          updated_at?: string
+          user_id?: string
+          value?: number | null
+        }
+        Update: {
+          created_at?: string
+          done_on?: string
+          id?: string
+          items?: string[]
+          note?: string | null
+          tracker_id?: string
+          updated_at?: string
+          user_id?: string
+          value?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "skin_tracker_events_tracker_id_fkey"
+            columns: ["tracker_id"]
+            isOneToOne: false
+            referencedRelation: "skin_trackers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      skin_trackers: {
+        Row: {
+          archived: boolean
+          config: Json
+          created_at: string
+          details: string | null
+          emoji: string | null
+          id: string
+          interval_days: number | null
+          kind: string
+          name: string
+          sort_order: number
+          user_id: string
+        }
+        Insert: {
+          archived?: boolean
+          config?: Json
+          created_at?: string
+          details?: string | null
+          emoji?: string | null
+          id?: string
+          interval_days?: number | null
+          kind?: string
+          name: string
+          sort_order?: number
+          user_id?: string
+        }
+        Update: {
+          archived?: boolean
+          config?: Json
+          created_at?: string
+          details?: string | null
+          emoji?: string | null
+          id?: string
+          interval_days?: number | null
+          kind?: string
+          name?: string
+          sort_order?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      skin_treatments: {
+        Row: {
+          created_at: string
+          ended_on: string | null
+          id: string
+          name: string
+          notes: string | null
+          started_on: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          ended_on?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          started_on?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          ended_on?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          started_on?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -671,3 +934,19 @@ export type MealPreferencesInsert = Database['public']['Tables']['meal_preferenc
 // Draft transactions (scratch-pad before committing to ledger)
 export type DraftTransaction = Database['public']['Tables']['draft_transactions']['Row']
 export type DraftTransactionInsert = Database['public']['Tables']['draft_transactions']['Insert']
+
+// Skin app (/moj-ebalnik/) — separate product sharing this Supabase project
+export type SkinRoutineStep = Database['public']['Tables']['skin_routine_steps']['Row']
+export type SkinTreatment = Database['public']['Tables']['skin_treatments']['Row']
+export type SkinTreatmentInsert = Database['public']['Tables']['skin_treatments']['Insert']
+export type SkinDayLog = Database['public']['Tables']['skin_day_logs']['Row']
+export type SkinDayLogInsert = Database['public']['Tables']['skin_day_logs']['Insert']
+export type SkinTracker = Database['public']['Tables']['skin_trackers']['Row']
+export type SkinTrackerInsert = Database['public']['Tables']['skin_trackers']['Insert']
+export type SkinTrackerUpdate = Database['public']['Tables']['skin_trackers']['Update']
+export type SkinTrackerEvent = Database['public']['Tables']['skin_tracker_events']['Row']
+export type SkinSettings = Database['public']['Tables']['skin_settings']['Row']
+export type SkinCheck = Database['public']['Tables']['skin_checks']['Row']
+export type SkinCheckInsert = Database['public']['Tables']['skin_checks']['Insert']
+export type SkinNote = Database['public']['Tables']['skin_notes']['Row']
+export type SkinNoteInsert = Database['public']['Tables']['skin_notes']['Insert']

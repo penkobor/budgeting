@@ -1,7 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
-  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  // src/skin is the separate skin app with its own config (tailwind.skin.config.js).
+  content: ['./index.html', './src/**/*.{ts,tsx}', '!./src/skin/**'],
   theme: {
     extend: {
       colors: {

@@ -49,7 +49,9 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/supabase\.co/]
+        // /moj-ebalnik/ is a separate app (vite.skin.config.ts) with its own SW;
+        // this SW must not answer its navigations with the budget shell.
+        navigateFallbackDenylist: [/supabase\.co/, /\/moj-ebalnik(\/|$)/]
       },
       devOptions: { enabled: false }
     })
